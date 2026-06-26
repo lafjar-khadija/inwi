@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Inscription - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Inscription{% endblock %}
+{% block content %}
+<section class="auth-card wide">
+    <img class="auth-logo" src="{{ url_for('static', filename=branding.app_logo) }}" alt="{{ branding.app_name }}">
+    <h1>Creer un compte</h1>
+    <form method="post" class="form grid-2">
+        <label>Nom complet<input name="full_name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Telephone<input name="phone" required></label>
+        <label>Adresse<input name="address"></label>
+        <label class="span-2">Mot de passe<input type="password" name="password" minlength="8" required></label>
+        <button class="btn primary span-2" type="submit">S'inscrire</button>
+    </form>
+    <p>Deja inscrit ? <a href="{{ url_for('auth.login') }}">Connexion</a></p>
+</section>
+{% endblock %}

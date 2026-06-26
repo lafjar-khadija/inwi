@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Notifications - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+{% block content %}
+<section class="panel">
+    <form method="post" action="{{ url_for('notifications.read_all') }}" class="toolbar">
+        <h1>Notifications</h1>
+        <button class="btn" type="submit">Tout marquer comme lu</button>
+    </form>
+    <ul class="notification-list">
+        {% for item in notifications %}
+        <li class="{{ '' if item.is_read else 'unread' }}">
+            <strong>{{ item.title }}</strong>
+            <p>{{ item.message }}</p>
+            <small>{{ item.created_at.strftime("%d/%m/%Y %H:%M") }}</small>
+        </li>
+        {% else %}
+        <li>Aucune notification.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

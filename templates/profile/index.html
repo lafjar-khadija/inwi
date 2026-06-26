@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Profil - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Profil{% endblock %}
+{% block content %}
+<section class="content-grid">
+    <div class="panel">
+        <div class="profile-head">
+            {% if user.profile_photo %}
+                <img class="avatar-large" src="{{ url_for('uploaded_file', filename=user.profile_photo) }}" alt="Avatar">
+            {% else %}
+                <div class="avatar-large fallback">{{ user.full_name[:1] }}</div>
+            {% endif %}
+            <div>
+                <h1>{{ user.full_name }}</h1>
+                <span class="user-badge {{ badge|lower }}"><i class="fa-solid fa-medal"></i> {{ badge }}</span>
+            </div>
+        </div>
+        <form method="post" action="{{ url_for('profile.upload_photo') }}" enctype="multipart/form-data" class="form compact-form">
+            <label>Photo de profil<input type="file" name="profile_photo" accept=".png,.jpg,.jpeg,.webp" required></label>
+            <button class="btn" type="submit">Mettre a jour la photo</button>
+        </form>
+        <h2>Informations personnelles</h2>
+        <form method="post" action="{{ url_for('profile.update') }}" class="form">
+            <label>Nom complet<input name="full_name" value="{{ user.full_name }}" required></label>
+            <label>Telephone<input name="phone" value="{{ user.phone }}" required></label>
+            <label>Adresse<input name="address" value="{{ user.address or '' }}"></label>
+            <button class="btn primary" type="submit">Enregistrer</button>
+        </form>
+    </div>
+    <div class="panel">
+        <h2>Changer le mot de passe</h2>
+        <form method="post" action="{{ url_for('profile.password') }}" class="form">
+            <label>Mot de passe actuel<input type="password" name="current_password" required></label>
+            <label>Nouveau mot de passe<input type="password" name="new_password" minlength="8" required></label>
+            <button class="btn primary" type="submit">Modifier</button>
+        </form>
+    </div>
+</section>
+<section class="panel">
+    <h2>Historique</h2>
+    <div class="history-grid">
+        <div><h3>Recharges</h3><ul>{% for item in history.recharges %}<li>{{ item.reference }} - {{ item.amount }} MAD</li>{% else %}<li>Aucune recharge.</li>{% endfor %}</ul></div>
+        <div><h3>Paiements</h3><ul>{% for item in history.payments %}<li>{{ item.reference }} - {{ item.amount }} MAD</li>{% else %}<li>Aucun paiement.</li>{% endfor %}</ul></div>
+        <div><h3>Reclamations</h3><ul>{% for item in history.tickets %}<li>{{ item.subject }} - {{ item.status }}</li>{% else %}<li>Aucune reclamation.</li>{% endfor %}</ul></div>
+    </div>
+</section>
+{% endblock %}

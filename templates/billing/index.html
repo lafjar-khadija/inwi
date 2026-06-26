@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Facturation - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Facturation{% endblock %}
+{% block content %}
+<section class="panel">
+    <h1>Factures</h1>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Numero</th><th>Periode</th><th>Montant</th><th>Echeance</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for bill in bills %}
+                <tr>
+                    <td>{{ bill.bill_number }}</td>
+                    <td>{{ bill.period_label }}</td>
+                    <td>{{ bill.amount }} MAD</td>
+                    <td>{{ bill.due_date.strftime("%d/%m/%Y") }}</td>
+                    <td><span class="badge {{ 'success' if bill.status == 'paid' else 'warning' }}">{{ bill.status }}</span></td>
+                    <td class="actions">
+                        <a class="btn small" href="{{ url_for('billing.details', bill_id=bill.id) }}">Details</a>
+                        <a class="btn small" href="{{ url_for('billing.download_pdf', bill_id=bill.id) }}">PDF</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">Aucune facture.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+<section class="panel">
+    <h2>Historique des paiements</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Reference</th><th>Facture</th><th>Montant</th><th>Methode</th><th>Date</th></tr></thead>
+            <tbody>
+            {% for payment in payments %}
+                <tr><td>{{ payment.reference }}</td><td>{{ payment.bill.bill_number }}</td><td>{{ payment.amount }} MAD</td><td>{{ payment.method }}</td><td>{{ payment.paid_at.strftime("%d/%m/%Y") }}</td></tr>
+            {% else %}
+                <tr><td colspan="5">Aucun paiement.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">inwi favicon</title>
+  <rect width="128" height="128" rx="26" fill="#6f2d86"/>
+  <g fill="#fff">
+    <path d="M39 48c14-13 36-13 50 0L78 60c-8-7-20-7-28 0z"/>
+    <path d="M25 31c22-20 56-20 78 0L92 43c-16-14-40-14-56 0z"/>
+    <path d="M57 68c4-4 10-4 14 0l-7 8z"/>
+  </g>
+  <text x="25" y="103" fill="#fff" font-family="Georgia, Times New Roman, serif" font-size="30" font-style="italic" font-weight="700">inwi</text>
+</svg>

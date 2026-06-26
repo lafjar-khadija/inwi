@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Statistiques - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Statistiques{% endblock %}
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card"><i class="fa-solid fa-bolt"></i><span>Total recharges</span><strong>{{ total_recharges }} MAD</strong></article>
+    <article class="stat-card"><i class="fa-solid fa-credit-card"></i><span>Total paiements</span><strong>{{ total_payments }} MAD</strong></article>
+    <article class="stat-card"><i class="fa-solid fa-file-invoice"></i><span>Impayes</span><strong>{{ unpaid_total }} MAD</strong></article>
+    <article class="stat-card"><i class="fa-solid fa-wifi"></i><span>Internet utilise</span><strong>{{ usage.internet_used_gb if usage else 0 }} GB</strong></article>
+</section>
+<section class="content-grid">
+    <div class="panel chart-panel">
+        <h2>Recharges par date</h2>
+        <div class="chart-box">
+            <canvas id="statsRechargeChart" data-labels='{{ recharge_labels|tojson }}' data-values='{{ recharge_values|tojson }}'></canvas>
+        </div>
+    </div>
+    <div class="panel chart-panel">
+        <h2>Repartition consommation</h2>
+        <div class="chart-box">
+            <canvas id="statsUsageChart" data-internet="{{ usage.internet_used_gb|float if usage else 0 }}" data-calls="{{ usage.calls_used_min if usage else 0 }}" data-sms="{{ usage.sms_used if usage else 0 }}"></canvas>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

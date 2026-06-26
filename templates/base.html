@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="application-name" content="{{ branding.app_name }}">
+    <meta name="theme-color" content="{{ branding.primary_color }}">
+    <meta name="description" content="{{ branding.app_name }} - espace client telecom moderne et responsive">
+    <title>{% block title %}{{ branding.app_name }}{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename=branding.app_favicon) }}" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        :root {
+            --primary: {{ branding.primary_color }};
+            --brand-secondary: {{ branding.secondary_color }};
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="loader" aria-hidden="true"><span></span></div>
+{% if session.get("user_id") %}
+<aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard.dashboard') }}">
+        <img src="{{ url_for('static', filename=branding.app_logo) }}" alt="{{ branding.app_name }}">
+        <small>{{ branding.app_name }} espace client</small>
+    </a>
+    <nav>
+        <a href="{{ url_for('dashboard.dashboard') }}"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a href="{{ url_for('recharges.index') }}"><i class="fa-solid fa-bolt"></i> Recharges</a>
+        <a href="{{ url_for('billing.index') }}"><i class="fa-solid fa-file-invoice"></i> Factures</a>
+        <a href="{{ url_for('shop.index') }}"><i class="fa-solid fa-store"></i> Boutique</a>
+        <a href="{{ url_for('statistics.index') }}"><i class="fa-solid fa-chart-pie"></i> Statistiques</a>
+        <a href="{{ url_for('profile.index') }}"><i class="fa-solid fa-user"></i> Profil</a>
+        <a href="{{ url_for('support.index') }}"><i class="fa-solid fa-headset"></i> Assistance</a>
+    </nav>
+    <a class="logout" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Deconnexion</a>
+</aside>
+{% endif %}
+<main class="{% if session.get('user_id') %}main{% else %}auth-main{% endif %}">
+    <header class="topbar">
+        <div class="topbar-title">
+            <button class="menu-toggle" type="button"><i class="fa-solid fa-bars"></i></button>
+            <strong>{% block page_title %}Espace client{% endblock %}</strong>
+        </div>
+        {% if session.get("user_id") %}
+        <form class="global-search" method="get" action="{{ url_for('shop.index') }}">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input name="q" placeholder="Recherche globale" value="{{ request.args.get('q', '') }}">
+        </form>
+        <div class="topbar-actions">
+            <button class="icon-btn theme-toggle" type="button" title="Mode sombre"><i class="fa-solid fa-moon"></i></button>
+            <a class="icon-btn bell-btn" href="{{ url_for('notifications.index') }}" title="Notifications">
+                <i class="fa-solid fa-bell"></i>
+                {% if unread_count %}<span>{{ unread_count }}</span>{% endif %}
+            </a>
+            <a class="user-chip" href="{{ url_for('profile.index') }}">
+                {% if layout_user and layout_user.profile_photo %}
+                    <img src="{{ url_for('uploaded_file', filename=layout_user.profile_photo) }}" alt="Avatar">
+                {% else %}
+                    <span>{{ session.get("user_name", "U")[:1] }}</span>
+                {% endif %}
+                <strong>{{ session.get("user_name", "Bienvenue") }}</strong>
+            </a>
+        </div>
+        {% endif %}
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-wrap">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    {% if session.get("user_id") %}
+    <footer class="footer">
+        <span>{{ branding.app_name }} - Projet academique Flask</span>
+        <span>Interface client responsive</span>
+    </footer>
+    {% endif %}
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

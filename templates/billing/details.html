@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Details facture - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Details facture{% endblock %}
+{% block content %}
+<section class="panel detail-panel">
+    <h1>Facture {{ bill.bill_number }}</h1>
+    <dl class="details">
+        <dt>Client</dt><dd>{{ bill.user.full_name }}</dd>
+        <dt>Periode</dt><dd>{{ bill.period_label }}</dd>
+        <dt>Montant</dt><dd>{{ bill.amount }} MAD</dd>
+        <dt>Echeance</dt><dd>{{ bill.due_date.strftime("%d/%m/%Y") }}</dd>
+        <dt>Statut</dt><dd>{{ bill.status }}</dd>
+    </dl>
+    {% if bill.status != "paid" %}
+    <form method="post" action="{{ url_for('billing.pay', bill_id=bill.id) }}" class="form inline-form">
+        <select name="method" required>
+            <option value="carte">Carte bancaire</option>
+            <option value="agence">Agence</option>
+            <option value="solde">Solde client</option>
+        </select>
+        <button class="btn primary" type="submit">Payer</button>
+    </form>
+    {% endif %}
+</section>
+{% endblock %}

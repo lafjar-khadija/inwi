@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Recharges - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Recharges{% endblock %}
+{% block content %}
+<section class="panel">
+    <h1>Nouvelle recharge</h1>
+    <div class="recharge-types">
+        {% for type in types %}
+        <form method="post" class="offer-card">
+            <input type="hidden" name="recharge_type_id" value="{{ type.id }}">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>{{ type.name }}</h3>
+            <p>{{ type.description }}</p>
+            <label>Montant MAD<input type="number" min="5" step="5" name="amount" value="20" required></label>
+            <button class="btn primary" type="submit">Recharger</button>
+        </form>
+        {% endfor %}
+    </div>
+</section>
+<section class="panel">
+    <h2>Historique des recharges</h2>
+    {% include "partials/recharge_table.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero-panel">
+    <div>
+        <h1>Bonjour, {{ user.full_name }}</h1>
+        <p>{{ branding.app_name }} vous donne une vue d'ensemble de votre ligne, de votre consommation et de vos operations recentes.</p>
+    </div>
+    <div class="balance">{{ "%.2f"|format(user.balance) }} MAD</div>
+</section>
+<section class="stats-grid">
+    <article class="stat-card"><i class="fa-solid fa-wallet"></i><span>Solde</span><strong>{{ "%.2f"|format(user.balance) }} MAD</strong></article>
+    <article class="stat-card"><i class="fa-solid fa-wifi"></i><span>Internet</span><strong>{{ usage.internet_used_gb if usage else 0 }} GB</strong></article>
+    <article class="stat-card"><i class="fa-solid fa-phone"></i><span>Appels</span><strong>{{ usage.calls_used_min if usage else 0 }} min</strong></article>
+    <article class="stat-card"><i class="fa-solid fa-message"></i><span>SMS</span><strong>{{ usage.sms_used if usage else 0 }}</strong></article>
+</section>
+<section class="content-grid">
+    <div class="panel chart-panel">
+        <h2>Consommation actuelle</h2>
+        <div class="chart-box">
+            <canvas id="usageChart" data-internet="{{ usage.internet_used_gb|float if usage else 0 }}" data-calls="{{ usage.calls_used_min if usage else 0 }}" data-sms="{{ usage.sms_used if usage else 0 }}"></canvas>
+        </div>
+    </div>
+    <div class="panel chart-panel">
+        <h2>Recharges recentes</h2>
+        <div class="chart-box">
+            <canvas id="rechargeChart" data-labels='[{% for recharge in recent_recharges %}"{{ recharge.created_at.strftime("%d/%m") }}"{% if not loop.last %},{% endif %}{% endfor %}]' data-values='[{% for recharge in recent_recharges %}{{ recharge.amount|float }}{% if not loop.last %},{% endif %}{% endfor %}]'></canvas>
+        </div>
+    </div>
+</section>
+<section class="content-grid">
+    <div class="panel">
+        <h2>Abonnement</h2>
+        {% if subscription %}
+            <p><strong>{{ subscription.plan_name }}</strong> - {{ subscription.plan_type }}</p>
+            <p>{{ subscription.monthly_price }} MAD / mois</p>
+        {% else %}
+            <p>Aucun abonnement actif.</p>
+        {% endif %}
+    </div>
+    <div class="panel">
+        <h2>Activites recentes</h2>
+        <ul class="activity-list">
+            {% for recharge in recent_recharges %}
+                <li><span>{{ recharge.recharge_type.name }}</span><strong>{{ recharge.amount }} MAD</strong></li>
+            {% else %}
+                <li>Aucune recharge recente.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="panel">
+        <h2>Factures a payer</h2>
+        <ul class="activity-list">
+            {% for bill in unpaid_bills %}
+                <li><span>{{ bill.bill_number }}</span><strong>{{ bill.amount }} MAD</strong></li>
+            {% else %}
+                <li>Aucune facture impayee.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="panel">
+        <h2>Notifications</h2>
+        <ul class="activity-list">
+            {% for item in notifications %}
+                <li><span>{{ item.title }}</span><small>{{ item.created_at.strftime("%d/%m/%Y") }}</small></li>
+            {% else %}
+                <li>Aucune notification.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

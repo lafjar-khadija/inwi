@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Assistance - {{ branding.app_name }}{% endblock %}
+{% block page_title %}Assistance{% endblock %}
+{% block content %}
+<section class="content-grid">
+    <div class="panel">
+        <h1>FAQ</h1>
+        <div class="faq-list">
+            {% for item in faq_items %}
+            <details>
+                <summary>{{ item.question }}</summary>
+                <p>{{ item.answer }}</p>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="panel">
+        <h2>Nouvelle reclamation</h2>
+        <form method="post" action="{{ url_for('support.store_ticket') }}" class="form">
+            <label>Sujet<input name="subject" required></label>
+            <label>Priorite<select name="priority"><option>normal</option><option>haute</option><option>basse</option></select></label>
+            <label>Message<textarea name="message" rows="5" required></textarea></label>
+            <button class="btn primary" type="submit">Envoyer</button>
+        </form>
+    </div>
+</section>
+<section class="panel">
+    <h2>Mes reclamations</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Sujet</th><th>Priorite</th><th>Statut</th><th>Date</th></tr></thead>
+            <tbody>{% for ticket in tickets %}<tr><td>{{ ticket.subject }}</td><td>{{ ticket.priority }}</td><td>{{ ticket.status }}</td><td>{{ ticket.created_at.strftime("%d/%m/%Y") }}</td></tr>{% else %}<tr><td colspan="4">Aucune reclamation.</td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
